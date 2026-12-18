@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keller · A workout log for the gym you own</title>
+<meta name="description" content="Keller is a workout log for iPhone that knows your bar and plates. Every weight it offers is one you can load, and each set is one tap. Coming soon to the App Store.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d11">
+<link rel="canonical" href="https://zoppelt.net/keller/">
+<meta property="og:url" content="https://zoppelt.net/keller/">
+<meta property="og:image" content="https://zoppelt.net/keller/assets/icon/icon-360.png">
+<meta property="og:title" content="Keller · A workout log for the gym you own">
+<meta property="og:description" content="Every weight it offers is one you can load. Each set is one tap.">
+<link rel="icon" href="./assets/icon/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="./assets/icon/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Keller, home">
+    <svg class="mark" viewBox="200 240 620 544" aria-hidden="true"><use href="#mark" x="200" y="240" width="620" height="544"/></svg>
+    <span>Keller</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="./support/">Support</a>
+    <a href="./privacy/">Privacy</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Load the bar. <em>Tap the set.</em></h1>
+    <p class="lede">A workout log for iPhone that knows your bar and plates. Every weight it offers is one you can load, and each set is one tap.</p>
+    <p class="status"><span class="dot" aria-hidden="true"></span>Coming soon to the App Store</p>
+  </div>
+
+  <div class="demo">
+    <fieldset class="lifts">
+      <legend>Try switching lifts</legend>
+      <div class="seg">
+        <input type="radio" name="lift" id="lift-bench" checked>
+        <label for="lift-bench">Bench press</label>
+        <input type="radio" name="lift" id="lift-row">
+        <label for="lift-row">Barbell row</label>
+      </div>
+      <p class="hint">Or tap the switch on the screen. Switching logs nothing.</p>
+    </fieldset>
+
+    <figure class="phone">
+      <div class="screen">
+        <img class="shot bench" src="./assets/screens/workout-rest.png" width="786" height="1704" fetchpriority="high"
+          alt="Keller during a workout: bench press at 70 kg, loaded 15 + 10 a side, sets 1 and 2 done. Set 2 saved, 5 × 70 kg, with Undo, a button to switch to Barbell row, and Log 5 reps.">
+        <img class="shot row" src="./assets/screens/workout-alternate.png" width="786" height="1704"
+          alt="Keller switched to barbell rows: 60 kg, 20 a side, set 1 done at 8 reps. The rest timer still runs beside Bench press, set 2 saved, and a button switches back to Bench press.">
+        <!-- The app's own switch button on each screen does what it does in the app. -->
+        <label class="hotspot to-row" for="lift-row" aria-hidden="true"></label>
+        <label class="hotspot to-bench" for="lift-bench" aria-hidden="true"></label>
+      </div>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="brand" href="./" aria-label="Keller, home">
+    <svg class="mark" viewBox="200 240 620 544" aria-hidden="true"><use href="#mark" x="200" y="240" width="620" height="544"/></svg>
+    <span>Keller</span>
+  </a>
+  <nav aria-label="Footer">
+    <a href="./support/">Support</a>
+    <a href="./privacy/">Privacy</a>
+  </nav>
+  <p>No account, no ads, no tracking: your workouts stay on your iPhone. Screens show the app's demo gym.</p>
+</footer>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <!-- Keller's mark, as on the app icon: the end of a loaded bar. -->
+  <symbol id="mark" viewBox="200 240 620 544">
+    <rect x="218" y="488" width="114" height="49" fill="#c5cbf3"/>
+    <rect x="330" y="260" width="91" height="504" rx="4" fill="#7aa4f6"/>
+    <rect x="442" y="330" width="77" height="364" rx="4" fill="#6283c4"/>
+    <rect x="540" y="400" width="63" height="224" rx="4" fill="#4a6396"/>
+    <rect x="624" y="463" width="42" height="98" rx="3" fill="#c5cbf3"/>
+    <rect x="664" y="484" width="142" height="56" rx="3" fill="#c5cbf3"/>
+  </symbol>
+</svg>
+</body>
+</html>

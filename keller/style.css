@@ -1,0 +1,264 @@
+/* Keller's website. Graphite and ice blue, after the app's Night look and its App Store campaign. */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("./assets/fonts/Inter-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("./assets/fonts/Inter-SemiBold.ttf") format("truetype"); }
+
+:root {
+  color-scheme: dark;
+  --page: #0b0d11;
+  --raise: #14171d;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #eef0f4;
+  --muted: #a2a8b5;
+  --accent: #8cb4ff;
+  --accent-ink: #0b1322;
+  --glow: 86, 128, 232;
+  --wide: 1120px;
+  --pad: clamp(20px, 5vw, 40px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 17px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 em, h2 em { display: block; margin-left: -0.05em; font-style: italic; color: var(--accent); }
+p { margin: 0; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  padding: 10px 14px; border-radius: 10px;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.preview-note {
+  margin: 0; padding: 8px var(--pad);
+  background: #3a2a0c; color: #f5d08a;
+  font-size: 14px; text-align: center;
+}
+
+.defs { position: absolute; }
+
+/* ---- The bar at the top, and the foot ---- */
+
+.top, .foot {
+  display: flex; align-items: center; gap: 24px;
+  max-width: calc(var(--wide) + 2 * var(--pad));
+  margin: 0 auto; padding: 18px var(--pad);
+}
+.top nav, .foot nav { display: flex; gap: 22px; margin-left: auto; }
+.top nav a, .foot nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.top nav a:hover, .foot nav a:hover, .top nav a[aria-current] { color: var(--text); }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--text); text-decoration: none;
+  font-weight: 600; font-size: 19px; letter-spacing: -0.02em;
+}
+.mark { width: 30px; height: 26px; }
+
+/* ---- The phone: a real screen from the app in a plain frame ---- */
+
+.phone {
+  position: relative;
+  padding: 2.4%;
+  border-radius: 13% / 6%;
+  background: linear-gradient(160deg, #3a3f49 0%, #15181d 35%, #0e1014 70%, #2a2e36 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 50px 90px -30px rgba(0, 0, 0, 0.9),
+    0 0 140px -30px rgba(var(--glow), 0.45);
+}
+.screen { position: relative; border-radius: 11% / 5.1%; overflow: hidden; background: #0f1115; }
+.screen img { display: block; width: 100%; height: auto; }
+/* The island, where the empty status bar of a render sits. */
+.screen::before {
+  content: ""; position: absolute; z-index: 1;
+  left: 50%; top: 1.6%; width: 30%; height: 2.9%;
+  transform: translateX(-50%);
+  border-radius: 999px; background: #000;
+}
+
+/* ---- First screen: the words, and the phone to try ---- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  max-width: calc(var(--wide) + 2 * var(--pad));
+  margin: 0 auto;
+  padding: clamp(16px, 4vh, 48px) var(--pad) clamp(48px, 8vh, 88px);
+  overflow-x: clip;
+}
+/* Edge light from behind the phone, as in the campaign. */
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: -10% -20% 0 35%;
+  background: radial-gradient(42% 46% at 66% 48%, rgba(var(--glow), 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.hero h1 { font-size: clamp(46px, 5.8vw, 80px); }
+.lede { margin-top: 26px; max-width: 26ch; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.45; color: var(--muted); }
+
+/* Where Keller is: a fact, not a button. */
+.status {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 26px;
+  color: var(--text); font-size: 15px;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(140, 180, 255, 0.16); }
+
+.store {
+  display: inline-block; margin-top: 30px; padding: 15px 26px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+}
+
+/* The demo: a control beside the phone, and the phone's own switch, both choosing a screen. */
+.demo {
+  display: grid;
+  grid-template-columns: auto clamp(250px, calc((100svh - 150px) / 2.25), 330px);
+  align-items: end;
+  gap: 40px;
+}
+.demo .phone { margin: 0; }
+
+.lifts { margin: 0 0 60px 0; padding: 0; border: 0; min-width: 0; }
+.lifts legend {
+  padding: 0; margin-bottom: 12px;
+  color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.seg {
+  display: inline-grid; grid-auto-flow: row; gap: 4px;
+  padding: 4px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+}
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.seg label {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px 11px 14px; border-radius: 14px;
+  color: var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap;
+  cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+/* Each lift's own mark: a small loaded bar, as the screen draws it. */
+.seg label::before {
+  content: ""; width: 18px; height: 12px; flex: none;
+  background:
+    linear-gradient(currentColor, currentColor) 0 50% / 18px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 5px 0 / 3px 12px no-repeat,
+    linear-gradient(currentColor, currentColor) 10px 0 / 3px 12px no-repeat;
+  opacity: 0.8;
+}
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: #222733; color: var(--text); box-shadow: inset 0 0 0 1px rgba(140, 180, 255, 0.35); }
+.seg input:checked + label::before { color: var(--accent); opacity: 1; }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { margin-top: 12px; max-width: 22ch; text-wrap: balance; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+.shot { transition: opacity 0.25s var(--ease), visibility 0.25s; }
+.shot.row { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.demo:has(#lift-row:checked) .shot.row { opacity: 1; visibility: visible; }
+.demo:has(#lift-row:checked) .shot.bench { opacity: 0; visibility: hidden; }
+
+/* Over the button that switches lifts on each screen, where the screenshot draws it. */
+.hotspot {
+  position: absolute; z-index: 2; top: 75.8%; height: 6.2%; right: 4.2%;
+  border-radius: 999px; cursor: pointer;
+  transition: box-shadow 0.2s var(--ease);
+}
+.hotspot.to-row { left: 62.4%; }
+.hotspot.to-bench { left: 60.6%; display: none; }
+.demo:has(#lift-row:checked) .hotspot.to-row { display: none; }
+.demo:has(#lift-row:checked) .hotspot.to-bench { display: block; }
+.hotspot:hover { box-shadow: 0 0 0 2px rgba(140, 180, 255, 0.7); }
+
+/* The foot: what Keller leaves out, and the other pages. */
+.foot { flex-wrap: wrap; padding-top: 24px; padding-bottom: 36px; border-top: 1px solid var(--line); }
+.foot .brand { font-size: 16px; }
+.foot .mark { width: 24px; height: 21px; }
+.foot p { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+
+/* ---- Privacy and support ---- */
+
+.doc {
+  max-width: calc(680px + 2 * var(--pad));
+  margin: 0 auto;
+  padding: clamp(32px, 7vw, 80px) var(--pad) clamp(56px, 10vw, 112px);
+}
+.doc h1 { font-size: clamp(40px, 7vw, 64px); }
+.doc .intro { margin-top: 20px; font-size: clamp(18px, 2vw, 21px); color: var(--muted); }
+.doc h2 {
+  margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line);
+  font-size: 24px; letter-spacing: -0.02em; line-height: 1.2;
+}
+.doc h3 { margin: 28px 0 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
+.doc p, .doc ul, .doc ol { margin: 12px 0 0; color: #c9cdd6; }
+.doc ul, .doc ol { padding-left: 1.2em; }
+.doc li + li { margin-top: 6px; }
+.doc b, .doc strong { color: var(--text); font-weight: 600; }
+.doc .path { color: var(--text); font-weight: 600; white-space: nowrap; }
+.doc code { padding: 1px 6px; border-radius: 6px; background: var(--raise); color: var(--text); font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.doc .updated { margin-top: 52px; color: var(--muted); font-size: 15px; }
+.doc .contact {
+  margin-top: 16px; padding: 18px 20px; border-radius: 16px;
+  background: var(--raise); border: 1px solid var(--line);
+}
+.doc .contact a { font-weight: 600; font-size: 18px; word-break: break-all; }
+.doc .toc { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; padding: 0; list-style: none; font-size: 16px; }
+.doc .toc li { margin: 0; }
+
+
+/* ---- Narrower screens ---- */
+
+/* The control goes above the phone, side by side. */
+@media (max-width: 1060px) {
+  .demo { grid-template-columns: 1fr; justify-items: center; gap: 18px; }
+  .demo .phone { width: min(300px, 78vw); }
+  .lifts { margin: 0; text-align: center; }
+  .lifts legend { margin: 0 auto 10px; }
+  .seg { grid-auto-flow: column; }
+  .hint { max-width: none; margin-top: 10px; }
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero::before { inset: 30% -40% 0 -40%; }
+  .demo { justify-self: stretch; }
+}
+
+/* Phones: less above the phone, so it starts on the first screen. */
+@media (max-width: 640px) {
+  .top { padding-top: 14px; padding-bottom: 10px; }
+  .top nav { gap: 18px; }
+  .hero { gap: 26px; padding-top: 6px; padding-bottom: 40px; }
+  .hero h1 { font-size: clamp(40px, 11.4vw, 56px); }
+  .lede { margin-top: 14px; font-size: 17px; max-width: 30ch; }
+  .status { margin-top: 16px; font-size: 14px; }
+  .seg label { padding: 10px 14px 10px 12px; font-size: 14px; }
+}
+
+/* ---- Motion: the phone settles in once, and screens cross-fade. None of it with Reduce Motion. ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo .phone { animation: rise 0.8s var(--ease) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot, .seg label, .hotspot { transition: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
