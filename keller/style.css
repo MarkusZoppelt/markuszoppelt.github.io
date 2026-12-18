@@ -212,7 +212,7 @@ p { margin: 0; }
 .doc ul, .doc ol { padding-left: 1.2em; }
 .doc li + li { margin-top: 6px; }
 .doc b, .doc strong { color: var(--text); font-weight: 600; }
-.doc .path { color: var(--text); font-weight: 600; white-space: nowrap; }
+.doc .path { color: var(--text); font-weight: 600; }
 .doc code { padding: 1px 6px; border-radius: 6px; background: var(--raise); color: var(--text); font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 .doc .updated { margin-top: 52px; color: var(--muted); font-size: 15px; }
 .doc .contact {
